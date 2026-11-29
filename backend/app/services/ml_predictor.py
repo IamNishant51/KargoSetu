@@ -304,6 +304,8 @@ class MLPredictor:
                             result["timestamp"], unit="s", utc=True
                         ).tz_localize(None),
                     )
+                        frame.index = frame.index.normalize()
+                    frame = frame[~frame.index.duplicated(keep="last")]
                     return frame.dropna()
 
                 def _download(symbol):
