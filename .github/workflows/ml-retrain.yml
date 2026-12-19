@@ -32,6 +32,17 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Smoke check ML stack imports
+        run: |
+          python -c "
+          import numpy, tensorflow, onnxruntime, sklearn, pandas
+          print('numpy', numpy.__version__)
+          print('tensorflow', tensorflow.__version__)
+          print('onnxruntime', onnxruntime.__version__)
+          print('scikit-learn', sklearn.__version__)
+          print('pandas', pandas.__version__)
+          "
+
       - name: Age out committed snapshot so training runs
         run: |
           if [ -f backend/models/model.onnx ]; then
